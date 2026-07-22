@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{normalizeOptions,aggregate}from'../server-core.js';test('options are trimmed and limited',()=>assert.deepEqual(normalizeOptions([' A ','','B']),['A','B']));test('responses aggregate by choice',()=>assert.deepEqual(aggregate(['A','B'],[{choice:0},{choice:'1'},{choice:9}]),{total:3,counts:[1,1]}));

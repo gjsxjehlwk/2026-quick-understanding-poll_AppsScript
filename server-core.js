@@ -1,0 +1,1 @@
+export function normalizeOptions(values){return values.map(v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,40)).filter(Boolean).slice(0,6)}export function aggregate(options,responses){const counts=options.map(()=>0);responses.forEach(r=>{const i=Number(r.choice);if(Number.isInteger(i)&&counts[i]!==undefined)counts[i]++});return{total:responses.length,counts}}
